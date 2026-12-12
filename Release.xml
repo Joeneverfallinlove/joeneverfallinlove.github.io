@@ -3,19 +3,14 @@
 
 <channel>
   <title>News Release</title>
-  <link></link>
+  <media:content url="https://64.media.tumblr.com/8e0d0934d3f8c6bb101a84c73da9326d/8b8f0bba559244eb-26/s640x960/6a6a26d6d43bd03614d692687e769d8e8c04ab0c.jpg" type="image/jpeg" medium="image" />
+  <link>https://x.com/mysocia</link>
   <description>Sample</description>
   <item>
     <title>Sample1</title>
-    <media:content url="https://example.com" type="image/jpeg" medium="image" />
-    <link>https://example.com</link>
+    <media:content url="https://64.media.tumblr.com/8e0d0934d3f8c6bb101a84c73da9326d/8b8f0bba559244eb-26/s640x960/6a6a26d6d43bd03614d692687e769d8e8c04ab0c.jpg" type="image/jpeg" medium="image" />
+    <link>https://x.com/mysocia</link>
     <description>Sample Text 1</description>
-  </item>
-  <item>
-    <title>Sample2</title>
-    <media:content url="https://example.com" type="image/jpeg" medium="image" />
-    <link>https://example.com</link>
-    <description>Sample Text 2</description>
   </item>
 </channel>
 
