@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterglow-Desktop - Keep Past Conversations Warm</title>
+<meta name="description" content="Download Afterglow-Desktop for Windows. A RAG-powered companion app that recalls tone and memories from past conversations without fine-tuning. Official desktop client for Afterglow.">
+<meta name="keywords" content="afterglow, ai-companion, digital-companion, lancedb, llm, python, qq-chat, rag, semantic-search, tauri, tauri2, vector-database, vue, afterglow desktop, windows companion app">
+<meta name="author" content="Afterglow-Desktop">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d5dfc">
+<meta property="og:title" content="Afterglow-Desktop - Keep Past Conversations Warm">
+<meta property="og:description" content="A desktop companion powered by RAG that recalls tone and memory from past conversations. Download Afterglow-Desktop for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Joeneverfallinlove/Afterglow-Desktop">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Afterglow-Desktop - Keep Past Conversations Warm">
+<meta name="twitter:description" content="Download Afterglow-Desktop for Windows. RAG-powered memory and tone recall without fine-tuning.">
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #536173;
+    --line: #dde5ef;
+    --paper: #ffffff;
+    --soft: #f4f7fb;
+    --brand: #6d5dfc;
+    --brand-2: #ff6b6b;
+    --accent: #00c2a8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f7f9fc;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  .wrap {
+    width: min(980px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 56px;
+  }
+  header {
+    text-align: center;
+    padding: 56px 20px 42px;
+    background: radial-gradient(circle at top left, rgba(109,93,252,.12), transparent 42%), radial-gradient(circle at top right, rgba(255,107,107,.12), transparent 42%), #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 18px 45px rgba(23,32,51,.08);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 auto 18px;
+    max-width: 840px;
+    font-weight: 850;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    font-weight: 800;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  p { margin: 0 0 16px; color: var(--muted); }
+  .lead {
+    max-width: 760px;
+    margin: 0 auto 24px;
+    font-size: 1.1rem;
+    color: #3e4d61;
+  }
+  .button {
+    display: inline-block;
+    padding: 16px 28px;
+    border-radius: 999px;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: .01em;
+    background: linear-gradient(135deg, #ff6b6b 0%, #6d5dfc 55%, #00c2a8 100%);
+    box-shadow: 0 14px 30px rgba(109,93,252,.32);
+    border: 1px solid rgba(255,255,255,.28);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(109,93,252,.38);
+  }
+  .button-alt {
+    background: linear-gradient(135deg, #ff9a3c 0%, #ff4d6d 58%, #6d5dfc 100%);
+    box-shadow: 0 14px 30px rgba(255,77,109,.28);
+  }
+  .small {
+    font-size: .92rem;
+    margin-top: 14px;
+    color: #65748a;
+  }
+  .small a { color: #4a3ee8; font-weight: 700; }
+  section {
+    margin-top: 22px;
+    padding: 28px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 10px 26px rgba(23,32,51,.05);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .card {
+    padding: 18px;
+    background: var(--soft);
+    border: 1px solid #e6edf6;
+    border-radius: 16px;
+  }
+  .card p { margin-bottom: 0; }
+  ul {
+    margin: 14px 0 0;
+    padding-left: 22px;
+    color: var(--muted);
+  }
+  li { margin-bottom: 9px; }
+  li strong { color: var(--ink); }
+  a { color: #4a3ee8; }
+  .download-box {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 100%);
+    border: 1px solid #dfe7ff;
+    border-radius: 18px;
+    margin-top: 18px;
+  }
+  .download-box p { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .qa {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .qa-item {
+    padding: 16px 18px;
+    background: var(--soft);
+    border: 1px solid #e6edf6;
+    border-radius: 16px;
+  }
+  .qa-item p { margin-bottom: 0; }
+  footer {
+    margin-top: 22px;
+    padding: 24px 28px;
+    color: var(--muted);
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    header { padding: 38px 16px 32px; border-radius: 22px; }
+    section { padding: 22px 18px; border-radius: 18px; }
+    .grid { grid-template-columns: 1fr; }
+    .button { display: block; width: 100%; padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>🌅 Afterglow-Desktop - Keep Past Conversations Warm</h1>
+    <p class="lead">Afterglow-Desktop brings the feeling of an ongoing conversation to your Windows desktop. It uses RAG to recall tone and memories from past chats, without fine-tuning a model. No programming knowledge is required.</p>
+    <a class="button" href="https://github.com/Joeneverfallinlove/Afterglow-Desktop/releases" target="_blank" rel="noopener">Download Afterglow-Desktop</a>
+    <p class="small">Visit this link to download the application.</p>
+  </header>
+
+  <section>
+    <h2>✨ What Afterglow-Desktop Does</h2>
+    <p>Afterglow-Desktop is the official desktop client for Afterglow. It is built for people who want a companion app that feels connected to earlier conversations, not like a blank chat window every time it opens. The project combines a desktop interface, local vector storage, and retrieval-augmented generation so the app can find relevant memories and use them while writing replies.</p>
+    <p>The experience is designed for everyday use on Windows. You open the app, talk naturally, and let Afterglow-Desktop build a searchable memory of tone and context from your conversations. The goal is simple: let the warmth of past conversations continue into companionship.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>💬 Tone-aware replies</h3>
+        <p>The app uses RAG to bring back the feel of earlier exchanges, so replies can sound closer to the conversation style you already know.</p>
+      </div>
+      <div class="card">
+        <h3>🧠 Memory recall</h3>
+        <p>Semantic search finds related moments from past conversations and uses them as context instead of starting from zero each time.</p>
+      </div>
+      <div class="card">
+        <h3>🗂️ Searchable chat history</h3>
+        <p>Topics include QQ chat and conversation workflows. Past messages can become a searchable memory space for companion-style recall.</p>
+      </div>
+      <div class="card">
+        <h3>🖥️ Desktop-first design</h3>
+        <p>Built with Tauri 2 and Vue, Afterglow-Desktop runs as a desktop application window on Windows rather than a browser tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>💬 Why It Feels Personal</h2>
+    <p>RAG stands for retrieval-augmented generation. In everyday terms, it means Afterglow-Desktop looks up relevant pieces of your past conversations before it replies. Those pieces act like memories. The app does not need to retrain or fine-tune a language model to use them.</p>
+    <p>That approach is useful for an AI companion because memory and tone are often more important than raw model size. A reply can feel warmer when it reflects an earlier topic, a familiar phrase, or a shared moment. Afterglow-Desktop uses LanceDB as a local vector database for semantic search, so the companion can retrieve related memories by meaning rather than by exact keyword matches.</p>
+    <p>The result is a desktop app that aims to continue a conversation rather than restart it. You do not need to understand embeddings, vector databases, or Python to use it.<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterglow-Desktop - Keep Past Conversations Warm</title>
+<meta name="description" content="Download Afterglow-Desktop for Windows. A RAG-powered companion app that recalls tone and memories from past conversations without fine-tuning. Official desktop client for Afterglow, built with Tauri 2, Vue, LanceDB and Python.">
+<meta name="keywords" content="afterglow, ai-companion, digital-companion, lancedb, llm, python, qq-chat, rag, semantic-search, tauri, tauri2, vector-database, vue, afterglow desktop, windows companion app, rag companion app">
+<meta name="author" content="Afterglow-Desktop">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d5dfc">
+<meta name="language" content="English">
+<link rel="canonical" href="https://github.com/Joeneverfallinlove/Afterglow-Desktop">
+<meta property="og:site_name" content="Afterglow-Desktop">
+<meta property="og:title" content="Afterglow-Desktop - Keep Past Conversations Warm">
+<meta property="og:description" content="A desktop companion powered by RAG that recalls tone and memory from past conversations. Download Afterglow-Desktop for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Joeneverfallinlove/Afterglow-Desktop/releases">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Afterglow-Desktop - Keep Past Conversations Warm">
+<meta name="twitter:description" content="Download Afterglow-Desktop for Windows. RAG-powered memory and tone recall without fine-tuning.">
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #536173;
+    --line: #dde5ef;
+    --paper: #ffffff;
+    --soft: #f4f7fb;
+    --brand: #6d5dfc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f7f9fc;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+  header {
+    text-align: center;
+    padding: 56px 24px 44px;
+    background:
+      radial-gradient(circle at top left, rgba(109,93,252,.14), transparent 45%),
+      radial-gradient(circle at top right, rgba(255,107,107,.14), transparent 45%),
+      #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 18px 45px rgba(23,32,51,.08);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    margin: 0 auto 18px;
+    max-width: 860px;
+    font-weight: 850;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    font-weight: 800;
+  }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; font-weight: 800; }
+  p { margin: 0 0 16px; color: var(--muted); }
+  .lead { max-width: 780px; margin: 0 auto 26px; font-size: 1.12rem; color: #3e4d61; }
+  .button {
+    display: inline-block;
+    padding: 16px 30px;
+    border-radius: 999px;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, #6d5dfc 55%, #00c2a8 100%);
+    box-shadow: 0 14px 30px rgba(109,93,252,.32);
+    border: 1px solid rgba(255,255,255,.28);
+  }
+  .button:hover { box-shadow: 0 18px 36px rgba(109,93,252,.42); }
+  .button-alt {
+    background: linear-gradient(135deg, #ff9a3c 0%, #ff4d6d 58%, #6d5dfc 100%);
+    box-shadow: 0 14px 30px rgba(255,77,109,.28);
+  }
+  .small { font-size: .93rem; margin-top: 14px; color: #65748a; }
+  .small a { color: #4a3ee8; font-weight: 700; }
+  section {
+    margin-top: 22px;
+    padding: 30px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 10px 26px rgba(23,32,51,.05);
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .card { padding: 18px; background: var(--soft); border: 1px solid #e6edf6; border-radius: 16px; }
+  .card p { margin-bottom: 0; }
+  ul, ol { margin: 14px 0 0; padding-left: 24px; color: var(--muted); }
+  li { margin-bottom: 10px; }
+  li strong { color: var(--ink); }
+  a { color: #4a3ee8; }
+  .download-box {
+    text-align: center;
+    padding: 32px 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f5ff 100%);
+    border: 1px solid #dfe7ff;
+    border-radius: 18px;
+    margin-top: 18px;
+  }
+  .download-box p { max-width: 740px; margin-left: auto; margin-right: auto; }
+  .qa { display: grid; gap: 14px; margin-top: 16px; }
+  .qa-item { padding: 16px 18px; background: var(--soft); border: 1px solid #e6edf6; border-radius: 16px; }
+  .qa-item p { margin-bottom: 0; }
+  footer {
+    margin-top: 22px;
+    padding: 26px 28px;
+    color: var(--muted);
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    font-size: .95rem;
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    header { padding: 38px 16px 32px; border-radius: 22px; }
+    section { padding: 22px 18px; border-radius: 18px; }
+    .grid { grid-template-columns: 1fr; }
+    .button { display: block; width: 100%; padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <h1>🌅 Afterglow-Desktop - Keep Past Conversations Warm</h1>
+    <p class="lead">Afterglow-Desktop brings the feeling of an ongoing conversation to your Windows desktop. It uses RAG to recall tone and memories from past chats, with no fine-tuning required. You do not need any programming knowledge to use it.</p>
+    <a class="button" href="https://github.com/Joeneverfallinlove/Afterglow-Desktop/releases" target="_blank" rel="noopener">Download Afterglow-Desktop</a>
+    <p class="small">Visit this link to download the application.</p>
+  </header>
+
+  <section>
+    <h2>✨ What Afterglow-Desktop Is</h2>
+    <p>Afterglow-Desktop is the official desktop client for Afterglow. It is made for people who want a companion app that feels connected to earlier conversations instead of opening like a blank chat window every time. The project pairs a friendly desktop interface with local vector storage and retrieval-augmented generation, so the app can find relevant memories and use them while writing replies.</p>
+    <p>The experience is built for everyday use on Windows. You open the app, talk naturally, and let Afterglow-Desktop build a searchable memory of tone and context from your conversations. The idea behind the project is simple: let the warmth of past conversations continue into companionship.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>💬 Tone-aware replies</h3>
+        <p>The app uses RAG to bring back the feel of earlier exchanges, so replies can sound closer to the conversation style you already know.</p>
+      </div>
+      <div class="card">
+        <h3>🧠 Memory recall</h3>
+        <p>Semantic search finds related moments from past conversations and uses them as context instead of starting from zero each time.</p>
+      </div>
+      <div class="card">
+        <h3>🗂️ Searchable chat history</h3>
+        <p>Conversation records such as QQ chat exports can become a searchable memory space for companion-style recall.</p>
+      </div>
+      <div class="card">
+        <h3>🖥️ Desktop-first design</h3>
+        <p>Built with Tauri 2 and Vue, Afterglow-Desktop runs as a real desktop application window rather than a browser tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>💡 Why It Feels Personal</h2>
+    <p>RAG stands for retrieval-augmented generation. In everyday terms, it means Afterglow-Desktop looks up relevant pieces of your past conversations before it replies. Those pieces act like memories. The app does not need to retrain or fine-tune a language model in order to use them.</p>
+    <p>That approach matters for an AI companion because memory and tone often shape the experience more than raw model size. A reply feels warmer when it reflects an earlier topic, a familiar phrase, or a shared moment. Afterglow-Desktop uses LanceDB as a local vector database for semantic search, so the companion can retrieve related memories by meaning rather than by exact keyword matches.</p>
+    <p>The result is a desktop app that aims to continue a conversation rather than restart it. You never have to understand embeddings, vector databases, or Python to use it. Everything happens through a normal application window with familiar buttons and text fields.</p>
+  </section>
+
+  <section>
+    <h2>🚀 Download and Set Up on Windows</h2>
+    <p>Getting started takes only a few minutes. Follow these steps exactly, in order.</p>
+    <div class="download-box">
+      <p><strong>Step 1.</strong> Visit this link to download the application:</p>
+      <p style="margin-bottom: 22px;"><a class="button button-alt" href="https://github.com/Joeneverfallinlove/Afterglow-Desktop/releases" target="_blank" rel="noopener">Open the Download Page</a></p>
+      <p class="small">The link opens the official release page in your browser.</p>
+    </div>
+    <ol>
+      <li><strong>Open the download page.</strong> Use the button above or type the address into your browser. The page lists the available release files.</li>
+      <li><strong>Choose the newest release.</strong> Release files are grouped by version. The one at the top of the list is normally the most recent.</li>
+      <li><strong>Download the Windows file.</strong> Click the file name to save it to your computer. Your browser shows the download progress in the top corner or in the downloads panel.</li>
+      <li><strong>Wait for the download to finish.</strong> Do not open the file while it is still downloading.</li>
+      <li><strong>Open your Downloads folder.</strong> Press the Windows key, type <em>Downloads</em>, and press Enter. The file you just saved appears there.</li>
+      <li><strong>Start the application.</strong> Double-click the downloaded file. If Windows shows a security prompt, choose the option that lets you continue.</li>
+      <li><strong>Give it a moment on first launch.</strong> The first start can take a little longer than later ones while the app prepares its local storage.</li>
+    </ol>
+    <p class="small">Keep the downloaded file somewhere you can find it again, such as your Downloads folder or a dedicated applications folder. You will use it whenever you want to open Afterglow-Desktop.</p>
+  </section>
+
+  <section>
+    <h2>🧭 Your First Session</h2>
+    <p>Once the app window is open, you can begin with a simple conversation. Nothing technical is required. The sections below describe what to expect and how to get the most out of the experience.</p>
+    <ul>
+      <li><strong>Start with something small.</strong> Say hello, describe your day, or continue a topic you enjoy. Short openings work just as well as long ones.</li>
+      <li><strong>Let memory build over time.</strong> The more conversations you have, the more context Afterglow-Desktop can draw on when it searches for related moments.</li>
+      <li><strong>Revisit old topics.</strong> Mention something you talked about before and the app can retrieve that thread as background for its reply.</li>
+      <li><strong>Keep a consistent tone.</strong> If you speak casually, the companion has more to work with when matching your style.</li>
+      <li><strong>Take your time.</strong> There is no setup checklist to complete inside the app. Simply talk.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🧩 Main Capabilities</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🔍 Semantic search</h3>
+        <p>Find related conversations by meaning. You do not need to remember the exact words that were used.</p>
+      </div>
+      <div class="card">
+        <h3>🗃️ Local vector storage</h3>
+        <p>Memories are organized in a LanceDB vector database that lives alongside the app on your computer.</p>
+      </div>
+      <div class="card">
+        <h3>🎛️ No fine-tuning</h3>
+        <p>You never train a model. The app retrieves context at reply time, which keeps setup simple for non-technical users.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Lightweight desktop shell</h3>
+        <p>The Tauri 2 shell keeps the application window responsive while the Vue interface stays easy to navigate.</p>
+      </div>
+      <div class="card">
+        <h3>📥 Chat import workflows</h3>
+        <p>Conversation records, including QQ chat histories, can be brought in to enrich the memory the companion draws from.</p>
+      </div>
+      <div class="card">
+        <h3>🪟 Windows-friendly</h3>
+        <p>Designed to run as a normal Windows application that you open, use, and close like any other program.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🖥️ What You Need</h2>
+    <p>Afterglow-Desktop is intended for a typical modern Windows computer. The list below describes a comfortable setup for everyday use.</p>
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit.</li>
+      <li><strong>Memory:</strong> 8 GB of RAM or more is recommended for smooth performance.</li>
+      <li><strong>Storage:</strong> A few gigabytes of free space for the application and its growing memory store.</li>
+      <li><strong>Display:</strong> Any standard screen resolution. The window can be resized to fit your preference.</li>
+      <li><strong>Connection:</strong> An internet connection for downloading the app and for any online services it connects to.</li>
+      <li><strong>Permissions:</strong> The ability to run downloaded applications on your own user account.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🛠️ If Something Does Not Work</h2>
+    <div class="qa">
+      <div class="qa-item">
+        <h3>The download does not start</h3>
+        <p>Return to the release page and click the file name again. Some browsers need a second click before they begin saving a file. Check that your browser is not blocking downloads from the site.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Windows shows a warning when I open the file</h3>
+        <p>This is a common message for applications downloaded from the internet. Use the option in the prompt that allows you to continue, then open the app again.</p>
+      </div>
+      <div class="qa-item">
+        <h3>The app opens slowly the first time</h3>
+        <p>Initial startup prepares local storage and can take longer than usual. Later launches are typically faster. Close other large programs if your computer feels sluggish.</p>
+      </div>
+      <div class="qa-item">
+        <h3>I cannot find the file I downloaded</h3>
+        <p>Open File Explorer and select Downloads from the left sidebar. Files are sorted by date, so your newest download appears near the top.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Replies feel generic at the beginning</h3>
+        <p>Memory grows with use. After several conversations, the app has more material to retrieve, which usually makes replies feel more connected to your history.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔐 A Note on Your Conversations</h2>
+    <p>Afterglow-Desktop is built around a local memory store. Your conversation memories are organized on your own computer in a local vector database, which keeps the experience under your control. If you ever want a fresh start, you can clear the stored memories from within the app and begin again with a clean history.</p>
+  </section>
+
+  <section>
+    <h2>🌟 About the Project</h2>
+    <p>Afterglow-Desktop is an open project that brings together a Tauri 2 desktop shell, a Vue interface, a Python backend, LanceDB for vector storage, and retrieval-augmented generation for memory and tone recall. It is the official desktop client for Afterglow, and it exists for one reason: to let the warmth of past conversations continue into companionship.</p>
+    <p>Whether you are returning to a long-running conversation or starting your very first one, the app is ready when you are.</p>
+    <p style="text-align: center; margin-top: 24px;"><a class="button" href="https://github.com/Joeneverfallinlove/Afterglow-Desktop/releases" target="_blank" rel="noopener">Get Afterglow-Desktop</a></p>
+    <p class="small" style="text-align: center;">Visit this link to download the application.</p>
+  </section>
+
+  <footer>
+    <p style="margin-bottom: 6px;"><strong>Afterglow-Desktop</strong> — Official desktop client for Afterglow.</p>
+    <p style="margin-bottom: 0;">Download: <a href="https://github.com/Joeneverfallinlove/Afterglow-Desktop/releases">github.com/Joeneverfallinlove/Afterglow-Desktop/releases</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
